@@ -171,3 +171,68 @@ Sqlite支持的运算符
           UNIQUE：查询去掉重复的记录项
           ||：    str = str1 + str2; 连接两个字符串
 ```
+## 2.3 select查询的子句
+### 2.3.1 select支持查询的语句
+```
+(1) select支持查询表达式
+    select (15 + 6) as add
+
+    select CURRENT_TIMESTAMP;
+
+(2) select支持查询函数的最终调用---内置函数 avg(), sum(), count()等等
+    select count(*) as "records" from stuInfo;
+    
+    select datetime('now', 'localtime');          // 获取本地时间
+    
+(3) select支持查询数据表
+```
+### 2.3.2 select查询子句的分类
+```
+(1) where 子句
+where子句通常结合比较运算符、逻辑运算符一起使用
+
+(2) Like  子句----正则模糊查询、不区分大小写
+Like正则通配符： 
+    %: 代表任意多个字符
+    _: 代表一个单一字符
+Where salary Like '200%'                   # 查找salary字段以200开头的所有记录项
+
+Where salary Like '%200%'                  # 查找salary字段任意位置包含200的所有记录项
+
+Where salary Like '_00%'                   # 查找salary字段第2、3位数字为0的所有记录项
+
+Where salary Like '%2'                     # 查找salary字段最后1位数字为2的所有记录项
+
+Where salary Like '2_%_%'                  # 查找salary字段以2开头长度至少为3个字符的所有记录项
+
+(3) Glob  子句----区别Like: 区分大小写 通配符不同 其余一致
+Glob的正则通配符：
+    *: 代表任意多个字符
+    ?: 代表一个单一字符
+
+(4) Limit 子句
+Select age, addr From stuInfo Limit 6;                                                # 提取从第1行--第6行的表中记录项，起始点第一行 查询前6行的信息
+
+Select age, addr From stuInfo Limit 3 Offset 2;                                       # 提取从第3行--第5行的表中记录项，起始点第2 + 1 = 3行 查询前3行的信息
+
+(5) Having 子句-------基于group by子句创建分组的结果集上再次设置条件
+SELECT column1, column2
+FROM table1, table2
+WHERE [ conditions ]
+GROUP BY column1, column2
+HAVING [ conditions ]
+ORDER BY column1, column2
+
+实例： Select * From stuInfo Group By name Having count(name) > 2;                     # group by的结果集上再填条件 + having 条件
+```
+### 2.3.3 select分组查询、按序查询
+```
+(1) Group By-----在where语句之后，order by语句之前
+Select name,Sum(salary) From company Group By name Order By name DESC;                # 名字分组 名字降序的结果
+
+(2) Order By-----在语句的结尾
+Select * From company Order By name desc, salary asc;                                 # 先按名字进行降序排列，再按照工资进行升序排列
+
+(3) 关键字Distinct
+select distinct addr, age from stuInfo;                                               # 去重查询 结果集addr、age这两列的字段是没有重复记录的
+```
