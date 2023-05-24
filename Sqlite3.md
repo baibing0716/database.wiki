@@ -236,3 +236,139 @@ Select * From company Order By name desc, salary asc;                           
 (3) 关键字Distinct
 select distinct addr, age from stuInfo;                                               # 去重查询 结果集addr、age这两列的字段是没有重复记录的
 ```
+# 三、高级内容
+## 3.1 基本所有的关系型数据库雷同部分
+```
+(1) 约束-------针对是创建表时，各个字段的添加记录项满足的条件
+
+(2) 多表的联合查询 （join语句）------产生一个临时表
+
+(3) 虚拟表（view）----仅仅只能提供查询功能实际表
+
+(4) 索引-----实际的表
+
+(5) 事务-----一系列的指令集，但满足ACID特性
+
+(6) 触发器----数据库的回调函数
+```
+### 3.1.1 创建表时的约束
+```
+NOT NULL:         确保某列不能有 NULL 值。
+
+DEFAULT:          当某列没有指定值时，为该列提供默认值。
+
+UNIQUE：          确保某列中的所有值是不同的。
+
+PRIMARY Key:      唯一标识数据库表中的各行/记录
+
+CHECK 条件表达式： 确保某列中的所有值满足一定条件
+
+AutoIncrement:    用于表中的字段值自动递增
+
+create table company(
+    ID      Integer  Primary Key  Auto Increment,
+    Name    Text     NOT NULL     Unique,
+    Age     Integer  NOT NULL     Check(age > 18),
+    Addr    Char(50),
+    Salary  Real     Default 4500.00
+);
+```
+<hr/>
+
+### 3.1.2 多表联合查询 和 结果集合并----会创建一张临时表
+![](https://img-blog.csdnimg.cn/0db099c54c1c4b9194dfe58fc07aa986.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_Q1NETiBA54us5b2x5pyI5LiL6YWM6YWS,size_26,color_FFFFFF,t_70,g_se,x_16)
+```
+（1）多表联合查询 select * from A join B  
+
+     (a) A Left Join B On A.ID = B.ID                                             # 只有on条件
+     
+         A Left Join B On A.ID = B.ID Where A.ID IS NULL;                         # on条件 + where条件
+
+     (b) A Right Join B On A.ID = B.ID                                            # 与上雷同
+
+         A Right Join B On A.ID = B.ID Where A.ID IS NULL;
+
+     (c) Inner Join   默认内连接（表A 表B 交集中的查询结果）
+
+         A Inner Join B On A.ID = B.ID                                            # Inner可省略
+
+    （d）A Full Out Join B On A.ID = B.ID;                                        # 与上雷同
+         
+        A Full Out Join B On A.ID = B.ID where A.ID IS NULL OR B.ID IS NULL;
+
+（2） Union合并两个或多个select语句的结果集
+SELECT EMP_ID, NAME, DEPT FROM COMPANY INNER JOIN DEPARTMENT
+        ON COMPANY.ID = DEPARTMENT.EMP_ID
+UNION [ALL]                                                                       # Union 返回的是去重的结果 Union All 返回的是包含重复的结果集
+SELECT EMP_ID, NAME, DEPT FROM COMPANY LEFT OUTER JOIN DEPARTMENT
+        ON COMPANY.ID = DEPARTMENT.EMP_ID;
+```
+### 3.1.3 视图------虚拟表（Only Read）
+```
+// 创建视图-------重新建一张视图-------用来查询
+CREATE [TEMP | TEMPORARY] VIEW view_name AS
+SELECT column1, column2.....
+FROM table_name
+WHERE [condition];
+
+// 删除视图
+DROP VIEW view_name
+
+视图可以是多个表的select查询集合结果
+```
+### 3.1.4 事务
+```
+可以类比__asm__();函数一系列的指令封装
+
+事务的ACID：
+          Atomic: 原子性 （要么执行要么不执行）
+
+          Consistent: 一致性 （事务提交后状态正确改变）
+
+          Isolate:   隔离性 （事务之间互相独立）
+
+          Durate：即使系统发生故障，已提交事务的结果仍然存在
+
+事务的格式：
+Begin;        // 或BEGIN TRANSACTION; 启动事务
+
+指令1;
+指令2;
+......
+
+Commit;       // 或END TRANSACTION;   结束事务
+
+事务的回滚： 将该事务已经完成对数据库的更新操作撤销; RollBack;
+```
+### 3.1.5 触发器
+```
+//(1) 操作触发器-----针对整张表（默认） 
+CREATE  TRIGGER trigger_name [BEFORE|AFTER] event_name                 # event_name 取 Insert、Update、Delete; event_name后边省略了FOR EACH ROW
+ON table_name                                                          # [BEFORE|AFTER]何时执行触发器动作
+BEGIN
+ -- 触发器逻辑....
+END;
+
+
+//(2) 操作触发器-----针对表中的列
+CREATE  TRIGGER trigger_name [BEFORE|AFTER] event_name OF 列名1[列名2 ......]
+ON table_name
+BEGIN
+ -- 触发器逻辑....
+END;
+
+//(3) 查看触发器 触发器存在sqlite_master表中 
+select name from sqlite_master where type = 'trigger';                                             # 查看当前数据库的所有表的触发器
+
+select name from sqlite_master where type = 'trigger' and tbl_name = 'Company';                    # 查看特定表的触发器
+
+
+//(4) 删除触发器
+drop trigger 触发器名称 
+```
+### 3.1.6 索引
+
+
+## 3.2 关系型数据库的变量、Explain关键字、Vaccum关键字
+```
+```
