@@ -188,7 +188,7 @@ Sqlite支持的运算符
 ```
 ### 2.3.2 select查询子句的分类
 ```
-(1) where 子句
+(1) where 子句--------生成临时表后对临时表进行过滤
 where子句通常结合比较运算符、逻辑运算符一起使用
 
 (2) Like  子句----正则模糊查询、不区分大小写
@@ -280,7 +280,7 @@ create table company(
 ```
 （1）多表联合查询 select * from A join B  
 
-     (a) A Left Join B On A.ID = B.ID                                             # 只有on条件
+     (a) A Left Join B On A.ID = B.ID                                             # 只有on条件 on是发生在生成临时表进行过滤 where是生成临时表后
      
          A Left Join B On A.ID = B.ID Where A.ID IS NULL;                         # on条件 + where条件
 
