@@ -85,3 +85,42 @@ set global general_log = 'OFF';          # 关闭查询日志
 
 set global general_log_file = '/workspace/baibing/mysql_generalLog.log'; # 设置日志的输出路径
 ```
+## 1.3 slowQueryLog(慢查询日志)
+### 1.3.1 slowQueryLog日志的介绍
+```
+作用：主要用来记录Mysql中【超过指定时间的SQL语句】;                       # 查看哪些语句的执行效率比较低，为了进行优化（默认关闭）
+
+查看慢日志的参数：
+show variables like "%slow%"
+
+slow_query_log：                 # 是否启用慢查询日志，默认为0;     可设置为0、1; 1表示开启。
+
+slow_query_log_file：            # 指定慢查询日志位置及名称，默认值为host_name-slow.log，可指定绝对路径。
+
+long_query_time：                # 慢查询执行时间阈值，超过此时间会记录，默认为10，单位为s。
+
+log_output：                     # 慢查询日志输出目标，默认为file，即输出到文件。
+
+log_timestamps：                 # 主要是控制 error log、slow log、genera log 日志文件中的显示时区，默认使用UTC时区，建议改为 SYSTEM 系统时区。
+
+log_queries_not_using_indexes：  # 是否记录所有未使用索引的查询语句，默认为off。
+
+min_examined_row_limit：         # 对于查询扫描行数小于此参数的SQL，将不会记录到慢查询日志中，默认为0。
+
+log_slow_admin_statements：      # 慢速管理语句是否写入慢日志中，管理语句包含 alter table、create index 等，默认为 off 即不写入。
+
+
+## 通常情况下，slowQueryLog中只需要设定阈值时间即可，其余的参数可按默认配置;
+```
+### 1.3.2 slowQueryLog的分析工具
+```
+pt-query-digest工具： 是分析Mysql的查询日志的工具; 可以分析binLog、GeneralLog、SlowQueryLog
+
+可以通过show processlist或tcpdump抓取Mysql协议的数据来分析
+
+// 直接分析慢查询日志
+pt-query-digest slow.log > slow_report.log 
+
+# 该工具的功能：
+将查询的剖析报告打印出来，可以分析结果输出到文件中，分析过程是先对查询语句的条件进行参数化，然后对参数化以后的查询进行分组统计，统计出各查询的执行时间，次数，占比等
+```
