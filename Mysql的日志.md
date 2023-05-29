@@ -14,7 +14,7 @@
 
 (6) 中继日志
 ```
-## 1.1 hostname.err
+## 1.1 hostname.err（错误日志）
 ```
 错误日志：hostname.err  其中hostname为服务器主机名             路径：在DB的数据文件的目录中       默认：开启（且无法被禁用）
 
