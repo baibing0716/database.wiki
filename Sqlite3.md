@@ -216,17 +216,19 @@ Select age, addr From stuInfo Limit 6;                                          
 Select age, addr From stuInfo Limit 3 Offset 2;                                       # 提取从第3行--第5行的表中记录项，起始点第2 + 1 = 3行 查询前3行的信息
 
 (5) Having 子句-------基于group by子句创建分组的结果集上再次设置条件
-SELECT column1, column2
-FROM table1, table2
-WHERE [ conditions ] 
-AND column1 Like "_o%"
-AND column2 IS NOT NULL
+SELECT column1, column2                        # end
+FROM table1, table2                            # start
+WHERE [ conditions ]                           # step1
+AND column1 Like "_o%"                         # step2
+AND column2 IS NOT NULL                        ......
 GROUP BY column1, column2
 HAVING [ conditions ]
 ORDER BY column1, column2
 LIMIT [NUMBER];
 
 实例： Select * From stuInfo Group By name Having count(name) > 2;                     # group by的结果集上再填条件 + having 条件
+
+#select复杂语句的执行顺序： 先从From后面依次执行直至最后 然后才执行select 到 from中的结果
 ```
 ### 2.3.3 select分组查询、按序查询
 ```
