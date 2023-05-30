@@ -1,0 +1,83 @@
+# 一、DQL之select
+## 1.1 select前言
+## 1.2 select多表连接查询
+```
+(1) 笛卡尔乘积  A表的每一行记录匹配B表的每一行记录 （实现的完全连接）
+select count(*) from beauty as '美女';
+
+select count(*) from boys as '帅哥';
+
+select name,boyName from beauty, boys;                              # 查询结果就是前面两个count查询结果的乘积
+
+(2) 等值连接---通过where条件及A、B两表相同的ID作为筛选条件
+select name,boyName from beauty, boys where beauty.boyfriend_id = boys.id;     # 等值查询条件最好用表名进行限定 易产生歧义
+
+Select e.last_name, e.job_id, j.job_title From employees AS e, jobs AS j Where e.job_id = j.job_id;   # 给表名起别名
+
+# 查询有奖金的员工名、部门名、奖金---- 分析语句 （1）要查询的字段 （2）查询隐藏条件等值连接 （3）有奖金即奖金字段不为空 IS NOT NULL
+Select last_name, deparment_name, commission_pct
+From employees AS e, departments AS d
+Where e.location_id = d.location_id
+And e.commission_pct IS NOT NULL
+
+# 查询城市名中第二个字符为'o'的部门名和城市名    分析语句 （1）要查询的字段 （2）查询条件隐藏等值连接 （3）城市名中第二个字符为'o' 模糊查询Like
+Select department_name,city
+From departments AS d, location AS l
+Where d.location_id = l.location_id
+And city Like '_o%';
+
+# 查询每个城市的部门个数                        分析语句 （1）要查询字段  （2）查询条件隐藏等值连接 （3）每个城市 意味着按城市分组Group By
+Select Count(*) AS 个数, city
+From departments AS d, location AS l
+Where d.location_id = l.location_id
+Group By city;
+
+# 查询有奖金的每个部门的部门名和部门的领导编号和该部门最低工资  分析语句 (1) 查询字段（如何表述最低工资） （2） 查询条件隐藏等值连接  （3）有奖金的、每个部门
+Select department_name, d.manager_id, MIN(salary)
+From employees AS e, departments AS d
+Where e.department_id = d.department_id 
+And commission_pct IS NOT NULL
+Group By department_name, d.location_id;
+
+# 查询每个工种的工种名和员工个数，按员工个数降序
+Select job_title, Count(*)
+From employees AS e, jobs As j
+Where e.job_id = j.job_id
+Group By job_title
+Order By Count(*) desc;
+
+总结：
+（a）多表等值连接的res = 多表的交集部分
+（b）n表连接，至少需要n-1个连接条件
+（c）多表的顺序可以随便，最好给表起别名
+（d）所有的连接查询都可以搭配查询子句 如：分组、排序、筛选等
+
+(3) 连接分类：
+ 
+内连接：
+      等值连接
+      非等值连接
+      自连接
+
+外连接：
+      左外
+      右外
+      全外                                                       # Mysql不支持全外连接
+
+交叉连接
+```
+
+（4）非等值连接
+# 查询员工的工资和工资所属的级别                                   # 分析语句： 工资所属级别是个区间 salary属于哪个区间就是哪个等级
+select salary, grade_level
+From employees AS e, job_grades As g
+Where salary Between g.lowest_sal And g.highest_sal;
+
+(5) 自连接[只涉及单个表]
+# 查询员工名和对应的领导名称                                       # 分析语句： last_name 员工名  employee_id 员工编号 manager_id 经理编号
+# 把上面的三个字段的查询结果既作为员工表、又作为领导表; 当employee_id = manager_id即为查询结果
+Select e.employee_id, e.last_name, m.employee_id, m.last_name
+From employees AS e, employees AS m
+Where e.employee_id = m.manager_id;
+
+
