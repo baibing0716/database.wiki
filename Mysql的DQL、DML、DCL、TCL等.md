@@ -65,7 +65,6 @@ Order By Count(*) desc;
       全外                                                       # Mysql不支持全外连接
 
 交叉连接
-```
 
 （4）非等值连接
 # 查询员工的工资和工资所属的级别                                   # 分析语句： 工资所属级别是个区间 salary属于哪个区间就是哪个等级
@@ -79,5 +78,6 @@ Where salary Between g.lowest_sal And g.highest_sal;
 Select e.employee_id, e.last_name, m.employee_id, m.last_name
 From employees AS e, employees AS m
 Where e.employee_id = m.manager_id;
+```
 
 
