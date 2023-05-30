@@ -138,6 +138,7 @@ pt-query-digest slow.log > slow_report.log
 协作的日志：bin Log
 ```
 ## 1.5 binLog(二进制日志)
+# 1.5.1 binLog前言
 ```
 binLog：是一个二进制文件; 记录了数据库表的变更(create、alter table...)、数据表的变更(Insert、Update、Delete...)的所有操作
 
@@ -149,16 +150,85 @@ binLog作用：
 
 （3）审计：是否有SQL注入问题
 
-（4）
+（4）存储引擎的崩溃恢复； （事务在存储引擎内部的状态：prepared 和 commit 两种）
 
+事务的状态为prepared: 是提交还是进行回滚，参考binLog, 若事务仍在binLog中，将其提交; 若不在binLog中，将其回滚
 ```
-## 1.6 slave服务器上的(binLog)
+### 1.5.2 binLog的开启关闭
 ```
-# slave服务器上的binLog上的中继日志; 从服务器读取中继日志，并根据中继日志的内容对从服务器的数据进行更新，完成主从服务器的 数据同步;
+（1）binLog默认关闭
+
+（2）开启配置my.ini配置文件即可
+
+log-bin = [base-name]                                 # 启动二进制日志
+
+若不指定base-name，则binLog的文件名为主机名，并以自增数字作为后缀, 如mysql-bin.000001，所在目录为数据库所在目录（datadir）
+
+文件后缀名自增的条件：
+（a）文件大小达到max_binlog_size参数设置值时。
+（b）执行flush logs命令。
+（c）重启mysqld进程。
+```
+### 1.5.3 binLog的保存的数据格式
+```
+(1) statement模式：只记录执行的SQL，不需要记录每一行数据的变化; 
+   
+                  优点： 减少binLog的日志量，避免大量IO操作，提升系统性能
+                  缺点： 若SQL中包含了函数可能出现数据不一致的情况；如uuid函数，主从复制同步到slave后，执行结果不一致
+
+(2) row模式：不记录SQL上下文相关信息，只记录某一条记录被修改成的什么样子
+                  
+                  优点：清楚详细的记录每一行的数据修改细节
+                  缺点：日志量太大，导致IO性能降低
+
+(3) mixed模式： 系统自动判断是用statement模式还是row模式;  一般情况下采用statement模式保存binLog，主从复制采用的row模式保存binLog
+```
+### 1.5.4 binLog的参数
+```
+max_binlog_size:  单个binLog文件大小（默认1G）        特殊情况：binlog文件可能会大于max_binlog_size参数设定的阈值; 由于一个事务所产生的事件必须记录在同一个binLogfile中，所以即使binlog文件的大小达到max_binlog_size参数指定的大小，也要等到当前事务的所有事件全部写入到binlog文件中才能切换，这样就会出现特殊情况;
+
+binlog_cache_size: 未提交事务的binLog是被记录到缓冲中，事物提交时将缓冲写入binLog，缓冲区的大小由binlog_cache_size决定; (默认大小32K)
+
+                   binlog_cache_size是基于session的，当开启一个事务时会自动分配一个binlog_cache_size;
+
+                   SHOW GLOBAL STATUS;             # 查看binlog_cache_use【使用缓冲写二进制日志的次数】、binlog_cache_disk_use【使用临时文件写二进制日志的次数】
+sync_binlog:  参数sync_binlog=[N]中的N表示每提交多少个事务就进行binlog刷新到磁盘。如果将N设为1，即sync_binlog=1表示采用同步写磁盘的方式来写二进制日志，每次事务提交时就会刷新binlog到磁盘；
+              sync_binlog为0表示刷新binlog时间点由操作系统自身来决定，操作系统自身会每隔一段时间就会刷新缓存数据到磁盘；              
+
+binlog-do-db&binlog-ignore-db: 需要写入、忽略写入哪些库的二进制日志；默认为NULL，即需要同步所有库的日志到二进制日志
+
+log-slave-update：如果发生了主从复制，且是slave机器必须设置该值为on
+
+binlog-format: binLog保存的数据格式
+
+log_bin_trust_function_creators： 默认off 参数开启会限制存储过程、Function、触发器的创建
+```
+## 1.6 slave服务器上的(relayLog)
+### 1.6.1 relayLog的原理
+```
+# slave服务器上的relayLog上的中继日志; 从服务器读取中继日志，并根据中继日志的内容对从服务器的数据进行更新，完成主从服务器的 数据同步;
 
 文件的格式：从服务器名 -relay-bin.序号
 
 索引文件： 从服务器名 -relaybin.index
 
+master-----数据发生了改变----写binLog---------slaveIO线程读取masterBinlog----write-------slaveRelayLog----slave的SQL线程根据relayLog同步数据
 
+主从复制的关键：保证master的binLog和slave的relayLog内容一致，实现数据的同步
+```
+### 1.6.2 relayLog的参数
+```
+max_relay_log_size: relaylog文件的最大值;      默认0，表示和binlog文件大小一致;  (单位byte)
+
+relay_log： 设置relayLog文件的路径和名称;
+
+relay_log_basename: relaylog日志文件的基础名称，就是去掉文件后缀之后的文件名称
+
+relay_log_index：relaylog日志的索引文件，里面记录了所有当前有效的relaylog日志文件列表。
+                 可以指定这个索引文件的名称和存储目录，不过我们一般配置它和relaylog在同一目录下。
+
+relay_log_info_file：这个文件里面，记录当前正在使用到的relaylog的文件名称和日志文件中的位置偏移量，以及master节点上面的binlog日志偏移量。
+                     这个文件的名称为relay-log.info，它的目录和relaylog在同级目录下。
+
+relay_log_info_repository：这个参数标识着上面的relay_log_info_file中的信息是记录在磁盘目录上，还是记录在表中。它有两个取值范围，分别是FILE或者TABLE。
 ```
