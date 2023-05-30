@@ -218,10 +218,13 @@ Select age, addr From stuInfo Limit 3 Offset 2;                                 
 (5) Having 子句-------基于group by子句创建分组的结果集上再次设置条件
 SELECT column1, column2
 FROM table1, table2
-WHERE [ conditions ]
+WHERE [ conditions ] 
+AND column1 Like "_o%"
+AND column2 IS NOT NULL
 GROUP BY column1, column2
 HAVING [ conditions ]
 ORDER BY column1, column2
+LIMIT [NUMBER];
 
 实例： Select * From stuInfo Group By name Having count(name) > 2;                     # group by的结果集上再填条件 + having 条件
 ```
