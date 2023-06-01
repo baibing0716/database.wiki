@@ -84,28 +84,49 @@ mysql -V
 ```
 // 用户管理的本质是对这张表的操作
 
-(1) 创建用户------------Create User 用户名 Identified By '密码'
-Create User baibing Identified By '123456';
+(1) 创建用户------------Create User 用户名@主机地址 Identified By '密码'
+Create User baibing@% Identified By '123456';                          # %表示无限制
 
 (2) 修改密码------------修改当前用户的密码
 Set Password = Password('666666');
 
 (3) 修改密码------------修改指定用户的密码
 Set Password For baibing = Password('666666');
+Update mysql.user Set password = password('新的密码') where user = '用户名' and host = '主机地址';
 
 (4) 修改用户名
 Rename User baibing To bb;
 
 (5) 删除用户
 Drop User bb;
+Drop User bb@主机地址;
 
-// 用户权限管理
+// 用户权限管理------数据权限、结构权限、管理权限
+数据权限： 增、删、改、查(select/update/delete/insert)
+
+结构权限：结构操作(create/drop)
+
+管理权限：用户操作权限(creat user/grant/revoke)
+
 (1) 用户授权 All Privilege全部的库表权限
-Grant All Privileges On *.* To baibing;
+Grant All Privileges/权限列表 On 数据库.表名 To baibing;
 
 (2) 查看权限
-Show Grants For baibing;                   # 查看指定用户的权限
+Show Grants For baibing[@主机名];                              # 查看指定用户的权限
 
 (3) 撤销权限
-Revoke All Privileges On *.* From baibing;
+Revoke All Privileges/权限列表 On 数据库.表名 From baibing;
+
+(4) 刷新权限
+flush privileges;
+
+(5) mysql启动跳过权限认证
+mysqld.exe --skip-grant-tables;                               # --skip-grant-tables 跳过权限认证
+
+实例：忘记root的密码
+首先修改 my.ini配置文件在服务端参数增加skip-grant-tables参数，同时把ship-grant-tables注释掉
+重启Mysql服务
+然后登陆Mysql
+Update mysql.user Set authentication_string = password('123456') where user = 'root';
+flush privileges;                                                                           # 就OK了
 ```
