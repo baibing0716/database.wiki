@@ -50,11 +50,11 @@ show tables from 库名
 
 #（5） 创建表
 create table 库名(
-   列明1 列类型
-   列明2 列类型
+   列明1 列类型 [属性] [索引],
+   列明2 列类型 [属性] [索引],
    ......
    约束
-);
+)[表类型][字符集];                       # ENGINE=INNODB Default Charset = utf8;  指定存储引擎 指定字符集
 
 #（6）查看服务器的版本
 方式一： 登录到Mysql服务器
@@ -127,7 +127,7 @@ mysqld.exe --skip-grant-tables;                               # --skip-grant-tab
 首先修改 my.ini配置文件在服务端参数增加skip-grant-tables参数，同时把ship-grant-tables注释掉
 重启Mysql服务
 然后登陆Mysql
-Update mysql.user Set authentication_string = password('123456') where user = 'root';
+Update mysql.user Set authentication_string = password('123456') where user = 'root'[and Host = 'localhost'];
 flush privileges;                                                                           # 就OK了
 ```
 #六、Mysql数据库的备份
