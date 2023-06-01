@@ -130,7 +130,7 @@ mysqld.exe --skip-grant-tables;                               # --skip-grant-tab
 Update mysql.user Set authentication_string = password('123456') where user = 'root'[and Host = 'localhost'];
 flush privileges;                                                                           # 就OK了
 ```
-#六、Mysql数据库的备份
+# 六、Mysql数据库的备份
 ```
 # 备份一个库（粒度）
 mysqldump -h 主机 -u 用户名 -p 密码 数据库 > 物理磁盘的路径/文件名.sql
