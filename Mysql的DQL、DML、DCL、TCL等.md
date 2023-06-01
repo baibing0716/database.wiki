@@ -79,5 +79,19 @@ Select e.employee_id, e.last_name, m.employee_id, m.last_name
 From employees AS e, employees AS m
 Where e.employee_id = m.manager_id;
 ```
+# 二、对数据库的操作
+```
+(1) 创建DB
+Create Database [IF NOT EXISTS] baibing;
+
+(2) 使用DB
+Use baibing;
+
+(3) 查看所有DB
+Show Databases;
+
+(4) 删除DB
+Drop Database [IF EXISTS] baibing;
+```
 
 
