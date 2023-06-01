@@ -80,3 +80,32 @@ mysql -V
 ......
 */
 ```
+# 五、Mysql的用户管理------本质是mysql中的user表的维护
+```
+// 用户管理的本质是对这张表的操作
+
+(1) 创建用户------------Create User 用户名 Identified By '密码'
+Create User baibing Identified By '123456';
+
+(2) 修改密码------------修改当前用户的密码
+Set Password = Password('666666');
+
+(3) 修改密码------------修改指定用户的密码
+Set Password For baibing = Password('666666');
+
+(4) 修改用户名
+Rename User baibing To bb;
+
+(5) 删除用户
+Drop User bb;
+
+// 用户权限管理
+(1) 用户授权 All Privilege全部的库表权限
+Grant All Privileges On *.* To baibing;
+
+(2) 查看权限
+Show Grants For baibing;                   # 查看指定用户的权限
+
+(3) 撤销权限
+Revoke All Privileges On *.* From baibing;
+```
