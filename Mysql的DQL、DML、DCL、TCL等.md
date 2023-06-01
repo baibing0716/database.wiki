@@ -124,4 +124,25 @@ Alter Table t2 Drop age1;
 (2) 删除表-------------Drop Table If Exists 表名
 Drop Table If Exists  t2;
 ```
+# 四、对数据表的操作
+```
+(1) 新增记录-----Insert Into 表名（[字段1, 字段2, 字段3, ...]） Values(('值1'), ('值2'), ('值3'), ...);
+Insert Into grade('name') Values('John')
 
+Insert Into grade('name', 'pwd', 'sex') Values('John', '111', '女');
+
+Insert Into grade Values('Tom', '111', '男', '2022-08-10', '云南');                    # 全配置 可以省略字段名
+
+(2) 更新记录-----Update 表名 Set 列名1 = value1, 列名2 = value2 Where 条件
+Update student Set name = 'xiaoyu', date = '2023-05-30' Where id = 1;
+
+(3) 删除记录
+Delete From student;                     # 删除表中全部的数据，但不会删除表结构
+
+Delete From student Where id = 1;        # 删除指定数据行
+
+##
+delete和truncate对比：
+    相同点 都能删除数据，都不会删除表结构 
+    不同点 （a）truncate 重置表中自增列、计数器会归零;  （b）truncate 不会对事务产生影响;
+```
