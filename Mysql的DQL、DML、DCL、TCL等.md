@@ -93,5 +93,35 @@ Show Databases;
 (4) 删除DB
 Drop Database [IF EXISTS] baibing;
 ```
+# 三、对数据表结构的操作
+## 3.1 对数据表结构修改
+```
+(1) 修改表名称--------Alter Table 旧表名 Rename AS 新表名
+Alter Table t1 Rename As t2;
 
+(2) 增加表字段--------Alter Table 表名 Add 字段名 列属性
+Alter Table t2 Add age int(11);
+
+(3) 修改表中字段的类型、约束------Alter Table 表名 Modify 字段名 列属性
+Alter Table t2 Modify age VARCHAR(11);                                  # modify 只能修改字段类型和约束，不能用来字段重命名
+
+(4) 修改表中字段名称------------Alter Table 表名 Change 旧字段名 新字段名 列属性[]
+Alter Table t2 Change age age1 VARCHAR(11);                             # change 只能修改字段名称，不能修改字段类型、约束
+
+(5) 查看表结构
+Desc t2;                                                                # desc 显示表结构
+
+(6) 查看当时创建表的定义语句
+Show Create Table t2;                                                   # 查看数据表的创建语句
+
+Show Create Database baibing;                                           # 查看数据库的创建语句
+```
+## 3.2 对数据表结构删除及删除表
+```
+(1) 删除表的字段--------Alter Table 表名 Drop 字段名
+Alter Table t2 Drop age1;
+
+(2) 删除表-------------Drop Table If Exists 表名
+Drop Table If Exists  t2;
+```
 
