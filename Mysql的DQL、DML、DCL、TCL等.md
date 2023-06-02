@@ -146,3 +146,11 @@ delete和truncate对比：
     相同点 都能删除数据，都不会删除表结构 
     不同点 （a）truncate 重置表中自增列、计数器会归零;  （b）truncate 不会对事务产生影响;
 ```
+# 四、存储过程和触发器
+```
+Table、Index、View、Trigger、Procedure、Function等都会以某种形式存储在磁盘上; (因此可以对此 Create、Alter、Drop)
+
+存储过程：Stored Procedure 是为了完成特定功能的SQL语句集;             # 编译后存储在DB中, 用户可以通过指定存储过程名称并给出参数（如果该存储过程有参数）来执行它
+
+触发器：也是一种SQL语句集，主要通过事件触发而执行;                     # 编译后存储在DB中, 当关注的事件发生时会自动执行SQL语句集
+```
