@@ -80,7 +80,47 @@ mysql -V
 ......
 */
 ```
-# 五、Mysql的用户管理------本质是mysql中的user表的维护
+# 五、Mysql的变量
+```
+(1) 系统环境变量
+
+# 查看
+Show [Session | Global] Variables;
+
+Show [Session | Global] Variables Likes "......";
+
+Show @@[Session | Global] 系统变量名;
+
+# 设置
+Set [Session | Global] 系统变量名 = 值;
+
+Set @@[Session | Global] 系统变量名 = 值
+
+(2) 用户自定义变量---------只针对session即当前会话
+# 定义
+Set @变量名1 = 值1 [, @变量名2 = 值2, ......];
+Set @变量名1 := 值1 [, @变量名2 := 值2, ......];
+
+# 查看
+Select @变量名1, @变量名2, ......;
+
+# 设置
+Select @变量名1 = 值1 [, @变量名2 = 值2, ......];
+
+Select 字段名 INTO @变量名1 From 表名;                              # Select count(*) int @num From account; 把account中统计的行数赋值给自定义变量num
+
+(3) 局部变量------在Begin End语句块内
+# 定义
+Declare 变量名 变量类型 [Default ...];                              # 变量类型 INT BIGINT Char Varchar Date Time等
+
+# 赋值同自定义变量一致但不需要加@
+Declare localNum int default 0;
+Select count(*) into localNum From account;
+Select localNum;
+
+# 查看也同自定义变量一致但不需要加@
+```
+# 六、Mysql的用户管理------本质是mysql中的user表的维护
 ```
 // 用户管理的本质是对这张表的操作
 
@@ -130,7 +170,7 @@ mysqld.exe --skip-grant-tables;                               # --skip-grant-tab
 Update mysql.user Set authentication_string = password('123456') where user = 'root'[and Host = 'localhost'];
 flush privileges;                                                                           # 就OK了
 ```
-# 六、Mysql数据库的备份
+# 七、Mysql数据库的备份
 ```
 # 备份一个库（粒度）
 mysqldump -h 主机 -u 用户名 -p 密码 数据库 > 物理磁盘的路径/文件名.sql
