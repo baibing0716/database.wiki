@@ -147,6 +147,7 @@ delete和truncate对比：
     不同点 （a）truncate 重置表中自增列、计数器会归零;  （b）truncate 不会对事务产生影响;
 ```
 # 四、存储过程和触发器
+## 4.1 存储过程和触发器对比
 ```
 Table、Index、View、Trigger、Procedure、Function等都会以某种形式存储在磁盘上; (因此可以对此 Create、Alter、Drop)
 
@@ -154,3 +155,37 @@ Table、Index、View、Trigger、Procedure、Function等都会以某种形式存
 
 触发器：也是一种SQL语句集，主要通过事件触发而执行;                     # 编译后存储在DB中, 当关注的事件发生时会自动执行SQL语句集
 ```
+## 4.2 存储过程
+```
+将事先编译好的SQL语句集【存储过程】进行调用，减少数据在DB和APP之间的传输，将SQL语句集进行封装;
+
+存储过程优点：
+    1）封装、复用 SQL语句集在一个存储过程中，需要的时候直接调用
+    2）既接受参数、又返回数据 
+    3）减少网络交互
+
+存储过程的基本语法：
+（I）定义存储过程
+Create Procedure 存储过程名称([参数列表])                          ## 参数列表 [IN/OUT/INOUT 参数名 参数类型]
+Begin
+--SQL语句1;
+--SQL语句2;
+......
+End;
+
+(II) 调用存储过程
+Call 存储过程名称([参数列表])
+
+(III) 查看存储过程
+Show Create Procedure 存储过程名称;
+
+(IV) 查看所有的存储过程
+Show Procedure Status
+
+(V) 删除存储过程
+Drop Procedure [IF EXISTS] 存储过程名称;
+
+注意点：
+    1）参数列表为空()必须写
+    2）在shell终端中重置SQL语句的结束符                            --- Delimiter $$    表示存储过程End结束的时候以$$结束
+    3）存储过程中可以包含事务
