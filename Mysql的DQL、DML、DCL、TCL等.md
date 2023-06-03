@@ -154,10 +154,22 @@ Table、Index、View、Trigger、Procedure、Function等都会以某种形式存
 存储过程：Stored Procedure 是为了完成特定功能的SQL语句集;             # 编译后存储在DB中, 用户可以通过指定存储过程名称并给出参数（如果该存储过程有参数）来执行它
 
 触发器：也是一种SQL语句集，主要通过事件触发而执行;                     # 编译后存储在DB中, 当关注的事件发生时会自动执行SQL语句集
+
+mysql数据中存的是对存储过程、函数等的一些描述
+
+创建的存储过程存储在------information_schema.routines
+
+创建的触发器存储在--------information_schema.triggers
+
+创建的视图存储在----------information_schema.views
 ```
 ## 4.2 存储过程
 ```
-将事先编译好的SQL语句集【存储过程】进行调用，减少数据在DB和APP之间的传输，将SQL语句集进行封装;
+将事先编译好的SQL语句集【存储过程】进行调用，减少数据在DB和APP之间的传输，将SQL语句集进行封装;               
+
+
+
+
 
 存储过程优点：
     1）封装、复用 SQL语句集在一个存储过程中，需要的时候直接调用
@@ -190,7 +202,7 @@ Drop Procedure [IF EXISTS] 存储过程名称;
     2）在shell终端中重置SQL语句的结束符                            --- Delimiter $$    表示存储过程End结束的时候以$$结束
     3）存储过程中可以包含事务
 ```
-4.3 触发器前言
+## 4.3 触发器前言
 ```
 触发器: Trigger是由事件来触发操作;       事件指的是insert、update、delete语句;        所有的触发器存在information_schema.triggers表中
 
