@@ -163,13 +163,13 @@ mysql数据中存的是对存储过程、函数等的一些描述
 
 创建的视图存储在----------information_schema.views
 ```
+<hr/>
+
 ## 4.2 存储过程
 ```
 将事先编译好的SQL语句集【存储过程】进行调用，减少数据在DB和APP之间的传输，将SQL语句集进行封装;               
 
-
-
-
+存储过程的作用：在DB层将SQL进行了封装;
 
 存储过程优点：
     1）封装、复用 SQL语句集在一个存储过程中，需要的时候直接调用
@@ -202,7 +202,125 @@ Drop Procedure [IF EXISTS] 存储过程名称;
     2）在shell终端中重置SQL语句的结束符                            --- Delimiter $$    表示存储过程End结束的时候以$$结束
     3）存储过程中可以包含事务
 ```
-## 4.3 触发器前言
+## 4.3 存储过程中的高阶语法--逻辑控制
+```
+在Begin和End插入逻辑控制语句:
+
+1) if语句
+
+If 条件1 Then
+   ...
+ElseIf 条件2 Then
+   ...
+Else
+   ...
+End If;
+
+2) case-when语法
+// 等值检查
+Case caseVal            
+     When whenVal  Then list1               # 当值caseVal = whenVal  执行list1
+     When whenVal2 Then list2               # 当值caseVal = whenVal2 执行list2
+     Else list3                             # 默认 list3
+End Case;
+
+// 条件检查
+Case          
+     When 条件1  Then list1               # 条件1成立  执行list1
+     When 条件2  Then list2               # 条件2成立  执行list2
+     Else list3                           # 默认 list3
+End Case;
+
+3）循环语句之while循环
+
+While 条件 Do
+    SQL语句列表...                        # 先判断条件，若为true则执行逻辑，否则不执行 
+End While;
+
+4）循环语句之repeat循环
+
+Repeat
+    SQL语句列表...                       # 类似do while 循环 先执行逻辑 然后再判断Util条件是否满足；
+Until 条件
+End Repeat;
+
+5）循环语句之loop循环
+
+[自定义开始标签:] Loop
+     SQL语句列表...
+End Loop[自定义开始标签];
+
+Leave   自定义开始标签;                    # 退出指定标记的循环体 break
+Iterate 自定义开始标签;                    # 直接进入下一次循环 continue
+```
+<hr/>
+
+## 4.4 存储过程中存储函数----有返回值的存储过程
+```
+Create Function 存储函数名称 ([参数列表])
+
+Return Type [模式]
+
+Begin
+      Sql语句列表
+      Return ...;
+End;
+
+## 模式说明：
+1）Deterministic: 相同的输入参数总是产生相同的结果
+2）No Sql： 不包含SQL语句
+3）Reads Sql Data: 包含读取数据的语句，但不包含写入数据的语句
+```
+## 4.5 存储过程中游标
+```
+游标的定义：临时的数据库对象，指向存储在数据库表中数据行的指针
+
+游标作用(cursor): 存储查询结果集的数据类型，在存储过程和函数中可以使用游标对结果集进行循环处理
+
+（1）声明游标
+Declare 游标名称 Cursor For 查询语句;
+
+（2）打开游标
+Open 游标名称;
+
+（3）获取游标记录
+Fetch 游标名称 Into 变量1[, 变量2, ...]
+
+（4）关闭游标
+Close 游标名称;
+
+实例： 员工表中创建一个存储过程，函数功能实现累加薪资最高几个员工的薪资值，直到薪资总和达到LimitTotalSalary参数的值，返回累加的人数给totalCnt
+Create Procedure getCnt(IN LimitTotalSalary Double, Out totalCnt Int)
+
+Begin
+      Declare sumSalary double default 0;         # 记录累加工资
+      Declare cursorSalary double default 0;      # 记录某一个员工的工资
+      Declare empCnt Int default 0;               # 记录循环个数
+  
+      # 定义游标
+      Declare empCursor Cursor For Select salary  From employees Order By salary Desc;
+      # 打开游标
+      Open empCursor;
+
+      Repeat
+          
+            # 使用游标(从游标中获取数据)
+            Fetch empCursor Into cursorSalary;
+
+            Set sumSalary = sumSalary + cursorSalary;
+            Set empCnt = empCnt + 1;
+
+            Until sumSalary >= LimitTotalSalary 
+     End Repeat;
+   
+     Set totalCnt = empCnt;
+     
+     # 关闭游标
+     Close empCursor;
+End;
+```
+
+## 4.6 触发器前言
 ```
 触发器: Trigger是由事件来触发操作;       事件指的是insert、update、delete语句;        所有的触发器存在information_schema.triggers表中
 
