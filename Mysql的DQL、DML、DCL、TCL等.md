@@ -189,3 +189,39 @@ Drop Procedure [IF EXISTS] 存储过程名称;
     1）参数列表为空()必须写
     2）在shell终端中重置SQL语句的结束符                            --- Delimiter $$    表示存储过程End结束的时候以$$结束
     3）存储过程中可以包含事务
+```
+4.3 触发器前言
+```
+触发器: Trigger是由事件来触发操作;       事件指的是insert、update、delete语句;        所有的触发器存在information_schema.triggers表中
+
+触发器作用：当监视的表的发生了关注的动作后自动执行某些操作
+
+1）触发器的定义
+# 单个执行语句触发器定义：
+     Create Trigger 触发器名称 Before | After                        --- before after指的是触发执行的时间
+     触发条件                                                        --- insert / delete / update                                      
+     On 表名 For Each Row                                            --- 任何一条记录上的操作满足就会触发该触发器
+     执行语句                                                        --- 触发器触发后的执行程序
+
+# 多个执行语句触发器定义：
+     delimiter &&
+     Create Trigger 触发器名称 Before | After                        --- before after指的是触发执行的时间
+     触发条件                                                        --- insert / delete / update                                      
+     On 表名 For Each Row                                            --- 任何一条记录上的操作满足就会触发该触发器
+     Begin
+         执行语句列表
+     End
+     &&
+     delimiter ;                                                    ---- 针对触发器、存储过程的多条执行语句情况 需重新定义结束符标志"&&" 最后再改回来
+
+2）查看已存在的触发器
+show triggers \G                                                    ---- 查看DB中所有的触发器; \G 表示的就是; 
+
+select * from information_schema.triggers;                          ---- 查看DB中所有的触发器; 所有的触发器均存储在information_schema.triggers下
+
+select * from information_schema.triggers where trigger_name = '触发器名称';  ------查看指定的触发器
+
+3）删除触发器
+drop trigger 触发器名称;
+drop trigger 数据库名称.触发器名称;
+```
