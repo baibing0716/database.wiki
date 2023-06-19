@@ -5,6 +5,12 @@
 
 3) 行级锁
 
+查看当前DB的锁情况：
+    Select Engine, Object_Schema, Object_Name, Index_Name, Lock_Type, Lock_Mode, Lock_Status, Lock_Data From performance_schema.data_locks;
+
+查看因锁的互斥导致阻塞的语句情况：
+    Show ProcessList;
+
 # 1、全局锁
 ```
 应用场景：对全库做备份，对所有的表进行锁定，保证获取视图的一致性，数据的完整性
