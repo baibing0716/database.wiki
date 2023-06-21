@@ -1,4 +1,5 @@
 # 一、Mysql前言
+## 1.1 Mysql前言
 ```
 1. DBMS database management system 數據庫管理系統
 
@@ -7,6 +8,14 @@
 3. table 一頁 
 
 4. SQL structure query language(結構化查詢語言)
+```
+## 1.2 Mysql的知识点
+```
+（I）基础： SQL语言、Mysql提供内置函数、约束、多表查询、事务
+
+（II）进阶：存储引擎、索引、SQL优化、视图\存储过程\触发器、锁、InnoDB核心、Mysql管理
+
+（III）运维：日志、主从复制、分盘分库分表、读写分离
 ```
 # 二、Mysql的服務的配置文件
 ```
@@ -29,7 +38,7 @@ Mysql的登录退出:
 
 方式一： 通过Mysql的客户端登录（仅限于root用户）
 
-方式二： mysql -h [主机名] -p [客户端] -u [用户名] -p[密码]
+方式二： mysql -h [主机名] -P [端口号] -u [用户名] -p[密码]
 
 退出：
 exit 或 ctrl + C
