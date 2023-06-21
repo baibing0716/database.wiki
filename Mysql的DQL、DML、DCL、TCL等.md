@@ -102,8 +102,29 @@ Is NULL              是NULL的记录
 Select workaddress, count(*) As '工作地址个数' From employees Where age < 45 Group By workaddress Having count(*) >= 3;            # count(*) 统计员工个数
    
 （5）排序查询【Order By】
+格式：
+      Select 字段列表 From 表名 Order By 字段1 排序方式,  字段2 排序方式;                       #排序方式 ASC 升序 DESC 降序
 
-（6）分页查询【Limit】
+注意点：
+      当多个字段进行排序的时候，顺序先按第一个字段排序，当第一个字段值相同的时候，再按第二个字段排序;
+
+（6）分页查询【Limit】----不同的DBMS方式不同
+
+格式：
+     Select 字段列表 From 表名 Limit 起始索引, 查询记录数;   
+
+起始索引默认从0开始， 起始索引 = （查询页码 - 1）* 每页显示记录数;
+
+如果查询的是第一页数据，则起始索引可以省略，直接写为Limit 10;                              # 查看第一页10条数据
+
+示例：
+     查询第1页员工数据，每页显示10条记录
+
+     Select * From  employees Limit 0, 10;                                              # 起始索引 = (1 - 1) * 10 = 0;
+     
+     查询第3也员工数据，每页显示8条记录 
+ 
+     Select * From  employees Limit 16, 8;                                              # 起始索引 = (3 - 1) * 8 = 16;
 -----------------------------------多表查询框架-------------------------------------------
 ```
 ## 1.2 select多表连接查询
