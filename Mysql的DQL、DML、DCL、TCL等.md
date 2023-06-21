@@ -67,10 +67,40 @@ In(...)              在（）中提供的值进行选择
 Like占位符           模糊查询（% 多个字符 _ 单个字符）
 
 Is NULL              是NULL的记录
+
 （3）聚合函数(count max min avg sum)
+
+        (a) 聚合函数是将一列作为一个整体，进行纵向的计算 【列作为整体】
+
+        (b) 格式：Select 聚合函数(字段列表) From 表名;
+
+        (c) 聚合函数主要是为了Group By分组查询准备 And NULL值不参与聚合函数的运算
+
+统计整张表的数据
+         Select Count(*) From 表名;
+
+         Select avg(某个字段) From 表名;
 
 （4）分组查询【Group By】
 
+        语法格式：
+             Select 字段列表 From 表名 Where 条件列表 Group By 分组字段名 Having 分组后的过滤条件
+
+### Where条件和Having条件区别：
+       （I）执行时机不同： Where条件是对分组之【前】条件进行条件过滤，不满足Where的条件的不会参与到Group By的分组中;
+        
+                          Having条件是对分组之【后】结果进行条件过滤;
+
+       (II) 能否使用聚合函数： Where 不能使用聚合函数
+
+                          Having可以使用聚合函数    
+
+分组通常要结合聚合函数使用：(一般按哪个字段分组就查询哪个字段、查询字段的聚合函数，不然分组将没有任何意义) 
+
+需求： 查询年龄小于45岁的员工 并根据工作地址进行分组 获取员工数大于等于3的工作地址
+
+Select workaddress, count(*) As '工作地址个数' From employees Where age < 45 Group By workaddress Having count(*) >= 3;            # count(*) 统计员工个数
+   
 （5）排序查询【Order By】
 
 （6）分页查询【Limit】
