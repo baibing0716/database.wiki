@@ -123,12 +123,10 @@ create table 库名(
    约束
 )[表类型][字符集][Collate='排序规则'][Comment='注释内容'];
 ```
-
-# 三、对数据表结构的操作
-## 3.1 对数据表结构修改
+## 2.3 DDL针对数据表结构修改
 ```
-(1) 修改表名称--------Alter Table 旧表名 Rename AS 新表名
-Alter Table t1 Rename As t2;
+(1) 重命名表名称--------Alter Table 旧表名 Rename To 新表名
+Alter Table t1 Rename To t2;
 
 (2) 增加表字段--------Alter Table 表名 Add 字段名 列属性
 Alter Table t2 Add age int(11);
@@ -139,22 +137,25 @@ Alter Table t2 Modify age VARCHAR(11);                                  # modify
 (4) 修改表中字段名称------------Alter Table 表名 Change 旧字段名 新字段名 列属性[]
 Alter Table t2 Change age age1 VARCHAR(11);                             # change 只能修改字段名称，不能修改字段类型、约束
 
-(5) 查看表结构
+(5) 删除表的字段--------Alter Table 表名 Drop 字段名
+Alter Table t2 Drop age1;
+
+(6) 查看表结构
 Desc t2;                                                                # desc 显示表结构
 
-(6) 查看当时创建表的定义语句
+(7) 查看当时创建表的定义语句
 Show Create Table t2;                                                   # 查看数据表的创建语句
 
 Show Create Database baibing;                                           # 查看数据库的创建语句
-```
-## 3.2 对数据表结构删除及删除表
-```
-(1) 删除表的字段--------Alter Table 表名 Drop 字段名
-Alter Table t2 Drop age1;
 
-(2) 删除表-------------Drop Table If Exists 表名
-Drop Table If Exists  t2;
+(8) 删除表-------------Drop Table If Exists 表名
+Drop Table [If Exists] t2;                                              # 完全删除 什么也不保留
+
+Truncate Table 表名;                                                    # 只清空数据 不删除表结构
 ```
+
+```
+
 # 四、DML语言主要对数据表进行增删改
 ```
 (1) 新增记录-----Insert Into 表名（[字段1, 字段2, 字段3, ...]） Values(('值1'), ('值2'), ('值3'), ...);
