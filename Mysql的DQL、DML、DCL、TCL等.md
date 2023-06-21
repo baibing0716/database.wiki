@@ -154,14 +154,30 @@ Drop Table [If Exists] t2;                                              # 完全
 Truncate Table 表名;                                                    # 只清空数据 不删除表结构
 ```
 
-# 四、DML语言主要对数据表进行增删改
+# 三、DML语言主要对数据表进行增删改
 ```
-(1) 新增记录-----Insert Into 表名（[字段1, 字段2, 字段3, ...]） Values(('值1'), ('值2'), ('值3'), ...);
-Insert Into grade('name') Values('John')
+(1) 新增记录
+  （a）给指定的字段添加数据
 
-Insert Into grade('name', 'pwd', 'sex') Values('John', '111', '女');
+    Insert Into 表名 (字段1, 字段2, 字段3, ...) Values('值1', '值2', '值3', ...);
 
-Insert Into grade Values('Tom', '111', '男', '2022-08-10', '云南');                    # 全配置 可以省略字段名
+    示例：
+        Insert Into grade('name') Values('John');
+
+        Insert Into grade('name', 'pwd', 'sex') Values('John', '111', '女');
+
+  （b）给全部的字段添加数据
+    Insert Into 表名 Values('值1', '值2', ......);
+     
+    示例：
+        Insert Into grade Values('Tom', '111', '男', '2022-08-10', '云南');                    # 全配置 可以省略字段名
+
+
+   (c) 批量添加数据
+
+    （I）批量给特定字段添加数据  Insert Into 表名 (字段1, 字段2, 字段3) Values('值1', '值2', '值3'), ('值a', '值b', '值c'), .......;
+
+    （II）批量给所有字段添加数据 Insert Into 表名 Values('值1', '值2', ......), ('值a', '值b', ......), .......;
 
 (2) 更新记录-----Update 表名 Set 列名1 = value1, 列名2 = value2 Where 条件
 Update student Set name = 'xiaoyu', date = '2023-05-30' Where id = 1;
