@@ -179,13 +179,27 @@ Truncate Table 表名;                                                    # 只�
 
     （II）批量给所有字段添加数据 Insert Into 表名 Values('值1', '值2', ......), ('值a', '值b', ......), .......;
 
-(2) 更新记录-----Update 表名 Set 列名1 = value1, 列名2 = value2 Where 条件
-Update student Set name = 'xiaoyu', date = '2023-05-30' Where id = 1;
+(2) 更新记录
+   （a）修改单个字段
+         Update 表名 Set 列名1 = value1 Where 条件
+
+   （b）修改多个字段
+         Update 表名 Set 列名1 = value1, 列名2 = value2, ...... Where 条件
+
+        示例： Update student Set name = 'xiaoyu', date = '2023-05-30' Where id = 1;
+
+   （c）修改表中某个字段的所有值
+
+         Update 表名 set 字段1 = 值1;                            # 不带where条件即修改该整张表中所有的值
 
 (3) 删除记录
-Delete From student;                     # 删除表中全部的数据，但不会删除表结构
+        Delete From student;                     # 删除表中全部的数据，但不会删除表结构
 
-Delete From student Where id = 1;        # 删除指定数据行
+        Delete From student Where id = 1;        # 删除指定数据行
+
+注意点：
+       delete语句条件可以有也可以没有，如果没有删除表中全部的数据，但不会删除表结构;
+       delete语句不能删除某一个字段的值（可以使用Update将某一个字段的值置为NULL）
 
 ##
 delete和truncate对比：
