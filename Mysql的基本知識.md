@@ -63,7 +63,7 @@ create table 库名(
    列明2 列类型 [属性] [索引],
    ......
    约束
-)[表类型][字符集];                       # ENGINE=INNODB Default Charset = utf8;  指定存储引擎 指定字符集
+)[表类型][字符集];                       # ENGINE=INNODB Default Charset = utf8mb4;  指定存储引擎 指定字符集
 
 #（6）查看服务器的版本
 方式一： 登录到Mysql服务器
