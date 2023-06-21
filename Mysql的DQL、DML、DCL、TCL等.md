@@ -1,4 +1,11 @@
-# 一、DQL之select
+> DDL 数据定义语言  定义数据库、数据表、字段
+
+> DML 数据操作语言  针对数据表的增删改
+
+> DQL 数据查询语言  针对数据表的查询
+
+> DCL 数据控制语言  针对库、表的访问权限
+# 一、DQL
 ## 1.1 select前言
 ## 1.2 select多表连接查询
 ```
@@ -79,20 +86,38 @@ Select e.employee_id, e.last_name, m.employee_id, m.last_name
 From employees AS e, employees AS m
 Where e.employee_id = m.manager_id;
 ```
-# 二、对数据库的操作
+# 二、DDL(定义数据库、数据表、字段)
+## 2.1 对数据库的定义语言
 ```
 (1) 创建DB
-Create Database [IF NOT EXISTS] baibing;
+Create Database [IF NOT EXISTS] baibing [Default Charset 字符集] [Collate 排序规则];              # 推荐字符集 utf8mb4 （utf8支持3字节 但有些字占4个字节 存不下）
 
 (2) 使用DB
 Use baibing;
 
 (3) 查看所有DB
-Show Databases;
+Show Databases;                         
 
 (4) 删除DB
 Drop Database [IF EXISTS] baibing;
+
+(5) 查询当前所处的DB
+Select DataBase();
 ```
+## 2.2 DDL针对数据表
+```
+(1) 查询当前数据库的所有表
+Show tables;
+
+(2) 查询数据表结构
+desc 数据表名;
+
+(3) 查询数据表的创建语句
+Show Creat Table 数据表名;
+
+(4) 数据表的创建语句
+```
+
 # 三、对数据表结构的操作
 ## 3.1 对数据表结构修改
 ```
@@ -124,7 +149,7 @@ Alter Table t2 Drop age1;
 (2) 删除表-------------Drop Table If Exists 表名
 Drop Table If Exists  t2;
 ```
-# 四、对数据表的操作
+# 四、DML语言主要对数据表进行增删改
 ```
 (1) 新增记录-----Insert Into 表名（[字段1, 字段2, 字段3, ...]） Values(('值1'), ('值2'), ('值3'), ...);
 Insert Into grade('name') Values('John')
@@ -146,6 +171,8 @@ delete和truncate对比：
     相同点 都能删除数据，都不会删除表结构 
     不同点 （a）truncate 重置表中自增列、计数器会归零;  （b）truncate 不会对事务产生影响;
 ```
+
+
 # 四、存储过程和触发器
 ## 4.1 存储过程和触发器对比
 ```
