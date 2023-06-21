@@ -87,7 +87,7 @@ From employees AS e, employees AS m
 Where e.employee_id = m.manager_id;
 ```
 # 二、DDL(定义数据库、数据表、字段)
-## 2.1 对数据库的定义语言
+## 2.1 DDL针对数据库
 ```
 (1) 创建DB
 Create Database [IF NOT EXISTS] baibing [Default Charset 字符集] [Collate 排序规则];              # 推荐字符集 utf8mb4 （utf8支持3字节 但有些字占4个字节 存不下）
