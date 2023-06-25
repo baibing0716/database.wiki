@@ -75,11 +75,11 @@ Select name, Datediff(Curdate(), entrydate) as '入职天数' from employees Ord
 
 # 4. 流程控制函数
 ```
-If(Val, t, f)                      # 如果Value为true，则返回t，否则返回f
+If(Val, t, f)                      # 如果Val表达式为true，则返回t，否则返回f
 
-IfNull(Val1, Val2)                 # 如果Val1不为空，则返回Val1，否则返回Val2
+IfNull(Val1, Val2)                 # 如果Val1表达式不为空，则返回Val1，否则返回Val2
 
-Case When [val]                    # 如果val1为true，返回res1, 否则返回default
+Case When [val]                    # 如果val1表达式为true，返回res1, 否则返回default
  Then
      [res1]
  Else 
@@ -92,4 +92,32 @@ Case [expr] When [val]             # 如果expr的值为val1，返回res1, 否�
  Else 
      [default]
 End
+
+简单示例：
+Select if(false, 'Ok', 'Error'); 
+
+Select ifNull('Ok', 'Default');
+
+Select ifNull('', 'Default');
+
+Select ifNull(null, 'Default');        # 同上等价
+
+# 需求 在员工表中查找员工工作地址和姓名(北京/上海--->一线城市 其它--->二线城市)
+Select name,
+
+(case workaddress when '北京' then '一线城市' when '上海' then '一线城市' else '二线城市' end) as '工作地址'
+
+From employees;
+
+# 分数表 >=85 优秀 >=60 及格 其它 不及格
+
+Select id, name,
+
+ (case when math >= 80 then '优秀' when math >= 60 then '及格' else '不及格' end) As '数学成绩',
+
+ (case when english >= 80 then '优秀' when english >= 60 then '及格' else '不及格' end) As '英语成绩',
+
+ (case when Chinese >= 80 then '优秀' when Chinese >= 60 then '及格' else '不及格' end) As '语文成绩',
+
+From Scores;
 ```
