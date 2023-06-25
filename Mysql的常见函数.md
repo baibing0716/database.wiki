@@ -62,6 +62,34 @@ Select Lpad(Round(Rand() * 1000000, 0), 6, '0');         # Rand生成的随机�
 从现在起往后推70天/月/年
 Select Date_Add(now(), Interval 70 day);
 
-Select Date_Add(now(), Interval 70 day);
+Select Date_Add(now(), Interval 70 month);
 
+Select Date_Add(now(), Interval 70 year);
+
+Select Datediff('2023-06-25', '2022-09-27');         # 计算出来的是正值
+
+查询员工的入职天数，并根据入职天数进行倒序排序
+
+Select name, Datediff(Curdate(), entrydate) as '入职天数' from employees Order By '入职天数';  # 其中entrydate为表中的入职日期
+```
+
+# 4. 流程控制函数
+```
+If(Val, t, f)                      # 如果Value为true，则返回t，否则返回f
+
+IfNull(Val1, Val2)                 # 如果Val1不为空，则返回Val1，否则返回Val2
+
+Case When [val]                    # 如果val1为true，返回res1, 否则返回default
+ Then
+     [res1]
+ Else 
+     [default]
+End
+
+Case [expr] When [val]             # 如果expr的值为val1，返回res1, 否则返回default
+ Then
+     [res1]
+ Else 
+     [default]
+End
 ```
