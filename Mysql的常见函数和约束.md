@@ -198,3 +198,16 @@ Alter Table 表名 Drop Foreign Key 外键名称;
 
 建立外键的表是子表，外键关联的表称为主表，有了外键，对主表的操作子表就有了对主表的限制, 不能随意删除;
 ```
+
+## 2.3 外键约束的Delete、Update行为
+1.  No Action  父子表不能改            当在父表中Delete、Update记录时，首先检查该记录是否有对应的外键，如果有不允许Delete、Update记录（Mysql默认）
+
+2.  Restrict   父子表不能改            当在父表中Delete、Update记录时，首先检查该记录是否有对应的外键，如果有不允许Delete、Update记录(Mysql默认同上)
+
+3.  Cascade    父子表同时改            当在父表中Delete、Update记录时，首先检查该记录是否有对应的外键，如果有，则同时Delete、Update在子表中的记录
+
+4.  Set NULL   父表D子表设置为NULL     当在父表中Delete对应记录时，首先检查记录是否有对应的外键，如果有，则设置子表该外键字段的值为null（前提该字段可以取NULL）
+
+5.  Set Default父表D子表设置为默认值   当在父表中Update记录时，子表将外键字段设置为一个默认值（Innodb存储引擎不支持）
+
+Alter Table 表名 Add Constraint 外键名称 Foreign Key(外键字段) References 主表名(主表字段) On Update Cascade On Delete Cascade;    # 就是增加外键约束后再加些内容
