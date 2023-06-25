@@ -98,7 +98,7 @@
 
                               自连接可以内连接查询 也可以是外连接查询
 
-自连接查询实例员工表：
+自连接查询实例员工表（想象成复制了一张表出来）：
 员工A表                                                                员工B表    
 id     name    age    job     salary      entryDate    mangageId        id     name    age    job     salary      entryDate    mangageId
 1      金庸     88    总裁     200000      2000-01-01    null            1      金庸     88    总裁     200000      2000-01-01    null         
