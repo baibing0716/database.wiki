@@ -96,7 +96,7 @@
 
                        自连接: 当前表与自身查询的连接，自连接的时候必须使用表的别名   Select 字段列表 From 表A 别名A Join 表A 别名B On 条件...;
 
-                              自连接可以内连接查询 也可以是外连接查询
+                              自连接可以内连接查询 也可以是外连接查询                 
 
 自连接查询实例员工表（想象成复制了一张表出来）：
 员工A表                                                                员工B表    
@@ -114,4 +114,8 @@ Select a.name As '员工名字', b.name As '所属领导名字' From employees a
 # (2) 查询所有员工及其领导的名字，如果员工没有领导也需要查询出来 (自连接中的左外连接)
 
 Select a.name As '员工名字', b.name As '所属领导名字' From employees a Left Outer Join employees b on  a.id = b.mangageId;
+```
+## 2.3 多表联合查询 和 多表的子查询
+```
+(1) 联合查询： Union查询就是把多次查询
 ```
