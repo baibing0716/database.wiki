@@ -132,6 +132,13 @@ Select 字段列表2 from 表名2 ......;                                       
       
            Union All 只是简单将查询的结果结合在一起（并未去重）
 
+示例： 需求 查询薪资 > 5000的员工 和 年龄 > 50岁的员工 全部查询出来
+Select * from employees Where salary > 5000
+
+Union 
+
+Select * from employees Where age > 50;                  # 去重后的合并
+
 (2) 子查询： SQL语句中嵌套Select语句，称为嵌套语句，又称子查询语句
 
       Insert/Delete/Update/Select * From 表名1 Where 列名1 = (Select 列名2 From 表名2);
@@ -140,12 +147,82 @@ Select 字段列表2 from 表名2 ......;                                       
 
       （a） 标量子查询 （子查询的结果为单个值）
 
+  示例： 需求 查询在"房东白"之后入职的员工
+ 
+         需求分解： （1）查询"房东白"员工的入职日期  （2）再查询在"房东白"之后入职的员工
+            
+                     Select entrydate From employees Where name = "房东白";            # 查询结果就是一个 单个日期
+
+                     Select * from employees Where entrydate > "上一句的查询结果";   
+
+                     标量子查询的书写: Select * from employees Where entrydate > (Select entrydate From employees Where name = "房东白");
+
+        标量子查询常用的操作符： =  <>  >  >=  <  <=   (Select的子语句查询到结果为一个单值)
+         
       （b） 列子查询（查询结果为一列）
+
+  示例： 需求 (1) 查询销售部和市场部所有员工的信息 （2）查询比财务部所有人都工资高的所有员工 （3） 查询比研发部的任意一人工资都高的员工信息
+            
+            Select * from employees where dept_id IN ( Select id from dept Where dept_id = '销售部' or dept_id = '财务部');         # 查询的结果是根据两种表来的
+
+            Select * from employees where salary > ALL (Select salary From employees Where dept_id = (Select id From dept Where name = '财务部'));
+
+
+        需求3的拆解：
+
+           （1） 查询研发部所有员工的薪资  （2） 再查询比研发部任意员工的薪资高的员工信息
+
+            Select salary From employees Where dept_id = (Select id From dept Where name = '研发部');
+
+            Select * from employees where salary > ANY (Select salary From employees Where dept_id = (Select id From dept Where name = '研发部'));
+
+        列子查询常用的操作符： IN、NOT IN、ANY、SOME、ALL   (Select的子语句查询到结果为一个单列)
+
+                    IN        在指定集合中多选1
+
+                    NOT IN    不在指定集合范围之内
+
+                    ANY       在子查询中有任意一个满足即可（SOME同Any意义一样）
+
+                    ALL       在子查询的结果中所有值都必须满足
 
       （c） 行子查询（查询结果为一行）
 
+ 示例： 需求 查询与"张无忌"员工薪资和领导相同的员工信息
+
+-------------------------------多个字段的条件------------------------------
+       Select * From employees Where (salary, managerid) = (Select salary, managerid From employees Where name = '张无忌');
+-------------------------------多个字段的条件------------------------------
+
+        行子查询常用的操作符： IN、NOT IN、=、<> (Select的子语句查询到结果为一个单行多列)
+
       （d） 表子查询（查询结果为多行多列）
     
+        表子查询常用的操作符： IN(Select的子语句查询到结果为一个多行多列的临时表)
+
+        示例：（1） 需求 查询与 “鹿杖客”和“鹤笔翁”薪资和职位相同的员工信息  （2）查询入职日期是2006/01/01之后的员工信息和部门信息
+
+              （1.1）查询“鹿杖客”和“鹤笔翁”薪资和职位
+
+                   Select job,salary From employees Where name = "鹿杖客" or name = "鹤笔翁";
+
+               (1.2) 查询与 “鹿杖客”和“鹤笔翁”薪资和职位相同的员工信息
+
+                   Select * from employees Where (job, salary) IN (Select job,salary From employees Where name = "鹿杖客" or name = "鹤笔翁");
+
+                   不能用"="进行连接 因为子查询的结果是多行多列所以后半段为 表子查询的结果 只能用IN进行连接
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+               (2.1) 查询入职日期 > 2006/01/01的员工信息
+
+                   Select * From employees Where entrydate > 2006/01/01;                       # 作为查询临时表
+             
+               (2.2) 查询入职日期是2006/01/01之后的员工信息和部门信息
+
+                   Select * From (Select * From employees Where entrydate > 2006/01/01) AS e Left Out Join dept As d On e.dept_id = d.id; 
+
+                   # Left Join On 即使员工没有部分信息也应该查询出来
+                   
    根据子查询的位置对子查询分类：
 
       （a）Where条件之后
