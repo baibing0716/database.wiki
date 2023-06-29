@@ -231,3 +231,34 @@ Select * from employees Where age > 50;                  # 去重后的合并
 
       （c）Select关键字之后
 ```
+# 3 多表查询的示例
+```
+1. 查询员工的姓名、年龄、职位、部门信息(隐式内连接)
+
+Select  e.name, e.age, e.job, d.name From employees As e, dept As d Where e.dept_id = d.id;
+
+2. 查询年龄 < 30的员工的姓名、年龄、职位、部门信息（显示内连接）
+
+Select e.name, e.age, e.job, d.name From employees As e Inner Join dept As d On e.dept_id = d.id Where e.age < 30;
+
+解释： 隐式内连接 （1）多表连接方式：表名1, 表名2  （2）连接条件： 用Where语句
+      
+       显示内连接 （1）多表连接方式：表名1 Inner Join 表名2，其中Inner可以省略  （2）连接条件：用On语句 限定语句Where接在On语句之后
+
+3. 查询所有年龄 > 40的员工，及其所属的部门名称， 如果员工没有分配部门，也展示出来
+
+Select e.*, d.name From employees As e Left Join dept As d On e.dept_id = d.id Where age > 40;
+
+4. 查询所有员工的工资等级
+
+Select e.name, e.salary, s.grade, s.lowsalary, s.highsalary From employees As e, salgrade As s Where e.salary Between s.lowsalary And s.highsalary;
+
+5. 查询"研发部"所有员工的信息和工资等级
+-- 表：employees（员工表）、dept（部门表）、salgrade（薪资等级表） 
+-- 连接条件：（1）e.salary Between s.lowsalary And s.highsalary （2）e.dept_id = d.id       ## 连接条件(1) 说明了 emp和salgrade表连接条件 (2) emp和dept表的连接条件
+-- 查询条件： dept.name = "研发部"
+
+Select e.*, s.grade From employees e, dept d, salgrade Where e.dept_id = d.id And (e.salary Between s.lowsalary And s.highsalary) And d.name = "研发部";
+
+解释： Where之后 前一个And为两两表之间的连接条件， 最后一个And为查询条件
+```
