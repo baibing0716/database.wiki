@@ -96,6 +96,8 @@ set global general_log_file = '/workspace/baibing/mysql_generalLog.log'; # 设�
 
 查看慢日志的参数：
 show variables like "%log_slow%";
+
+可以通过设置变量的值，也可以将其在配置文件中配置
 ---------------------------------------
 slow_query_log：                 # 是否启用慢查询日志，默认为0;     可设置为0、1; 1表示开启。
 
@@ -115,9 +117,21 @@ log_slow_admin_statements：      # 慢速管理语句是否写入慢日志中�
 
 
 ## 通常情况下，slowQueryLog中只需要设定阈值时间即可，其余的参数可按默认配置;
+slow_query_log = 1  首先开启慢查询日志
+
+long_query_time = 2 设定查询时间 超过2s的被认定为慢查询日志，其中long_query_time的精度可以精确到us（微秒） 如long_query_time  = 0.000002;
+
+## 默认情况下，slowQueryLog不会记录管理语句，也不会记录不使用索引进行查找的查询语句
+---------------------------------------------------------------------------------------------
+监控所有慢查询语句的时候，应该设定如下的参数：
+log_slow_admin_statements = 1                  # 记录比较慢的管理语句
+
+log_queries_not_using_index = 1                # 记录执行比较慢的未使用索引的语句
+---------------------------------------------------------------------------------------------
 ```
 ### 1.3.2 slowQueryLog的分析工具
 ```
+
 pt-query-digest工具： 是分析Mysql的查询日志的工具; 可以分析binLog、GeneralLog、SlowQueryLog
 
 可以通过show processlist或tcpdump抓取Mysql协议的数据来分析
