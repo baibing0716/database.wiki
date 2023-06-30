@@ -137,7 +137,7 @@ pt-query-digest slow.log > slow_report.log
 
 协作的日志：bin Log
 ```
-## 1.5 binLog(二进制日志)
+## 1.5 binLog(二进制日志)----记录所有DDL语句、DML语句，但不包括查询语句(Select、Show)
 # 1.5.1 binLog前言
 ```
 binLog：是一个二进制文件; 记录了数据库表的变更(create、alter table...)、数据表的变更(Insert、Update、Delete...)的所有操作
@@ -185,7 +185,11 @@ log-bin = [base-name]                                 # 启动二进制日志
 ```
 ### 1.5.4 binLog的参数
 ```
-max_binlog_size:  单个binLog文件大小（默认1G）        特殊情况：binlog文件可能会大于max_binlog_size参数设定的阈值; 由于一个事务所产生的事件必须记录在同一个binLogfile中，所以即使binlog文件的大小达到max_binlog_size参数指定的大小，也要等到当前事务的所有事件全部写入到binlog文件中才能切换，这样就会出现特殊情况;
+show variables '%log_bin%';
+----------------------
+max_binlog_size:  单个binLog文件大小（默认1G）        特殊情况：binlog文件可能会大于max_binlog_size参数设定的阈值; 由于一个事务所产生的事件必须记录在同一个
+
+binLogfile中，所以即使binlog文件的大小达到max_binlog_size参数指定的大小，也要等到当前事务的所有事件全部写入到binlog文件中才能切换，这样就会出现特殊情况;
 
 binlog_cache_size: 未提交事务的binLog是被记录到缓冲中，事物提交时将缓冲写入binLog，缓冲区的大小由binlog_cache_size决定; (默认大小32K)
 
