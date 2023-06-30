@@ -20,9 +20,9 @@
 ```
 ## 1.1 hostname.err（错误日志）
 ```
-错误日志：hostname.err  其中hostname为服务器主机名             路径：在DB的数据文件的目录中       默认：开启（且无法被禁用）
+错误日志：hostname.err  其中hostname为服务器主机名             路径：在DB的数据文件的目录中 /var/log目录下mysqld.log       默认：开启（且无法被禁用）
 
-日志文件配置（日志存储位置、日志级别）：
+日志文件配置（日志存储位置、日志级别）：show variables like '%log_error%';
 
 log_error = on|文件路径                       # 是否启用错误日志,on表示开启,文件路径表示指定自定义日志路径
 
@@ -37,7 +37,7 @@ log_warnings = 1|0                           # 是否记录warnings信息到错�
 
  (4) 在slave服务器上启动DBMS进程产生的信息；  # 主从复制环境下，服务器进程信息也会记录在错误日志中
 ```
-## 1.2 general log(通用日志)
+## 1.2 general log(查询日志)
 ```
 查询日志：就是Mysql中的通用日志              # 记录数据库执行的所有命令，不论语句的正确与否都会被记录  
 
