@@ -95,8 +95,8 @@ set global general_log_file = '/workspace/baibing/mysql_generalLog.log'; # 设�
 作用：主要用来记录Mysql中【超过指定时间的SQL语句】;                       # 查看哪些语句的执行效率比较低，为了进行优化（默认关闭）
 
 查看慢日志的参数：
-show variables like "%slow%"
-
+show variables like "%log_slow%";
+---------------------------------------
 slow_query_log：                 # 是否启用慢查询日志，默认为0;     可设置为0、1; 1表示开启。
 
 slow_query_log_file：            # 指定慢查询日志位置及名称，默认值为host_name-slow.log，可指定绝对路径。
@@ -156,7 +156,7 @@ binLog作用：
 ```
 ### 1.5.2 binLog的开启关闭
 ```
-（1）binLog默认关闭
+（1）binLog 默认关闭
 
 （2）开启配置my.ini配置文件即可
 
@@ -171,6 +171,8 @@ log-bin = [base-name]                                 # 启动二进制日志
 ```
 ### 1.5.3 binLog的保存的数据格式
 ```
+show variables like '%binlog_format%';
+---------------------------------------
 (1) statement模式：只记录执行的SQL，不需要记录每一行数据的变化; 
    
                   优点： 减少binLog的日志量，避免大量IO操作，提升系统性能
@@ -206,6 +208,30 @@ log-slave-update：如果发生了主从复制，且是slave机器必须设置�
 binlog-format: binLog保存的数据格式
 
 log_bin_trust_function_creators： 默认off 参数开启会限制存储过程、Function、触发器的创建
+```
+## 1.5.5 查看、清理binLog
+```
+(1) 用二进制的查询工具 mysqlbinlog
+
+    mysqlbinlog 参数选项 二进制日志
+
+              -d     指定数据库名称，只列出与该db有关的操作
+              -o     忽略日志中的前n行的cmd
+              -v     将行事件（数据变更为）重构为SQL操作
+              -w     将行事件（数据变更为）重构为SQL操作，输出注释信息
+(2) 清理binlog的方式
+
+     （a）主动清理方式
+
+          reset master                               删除全部的binlog, 日志编号从binlog.000001重新开始
+         
+          purge master logs to 'binlog.数字'         删除指定数字之前的所有binlog
+
+          purge master logs before 'yyyy-mm-dd hh24:mi:ss'  删除指定时间之前的所有binlog
+
+     （b）定时被动清理方式
+
+         Show variables like '%binlog_expire_logs_seconds%';                # 可以设置该参数 默认30天，超过30天的会被自动清理
 ```
 ## 1.6 slave服务器上的(relayLog)
 ### 1.6.1 relayLog的原理
