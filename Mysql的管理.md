@@ -27,6 +27,105 @@ Mysql主从复制解决的问题:
 
 5. 从库创建一个SQL线程，从relay log中读取内容，从ExecMasterLog_Pos位置开始执行读取更新事件，将更新内容写入到slavedb中
 ```
-![主从复制原理图](https://img-blog.csdnimg.cn/img_convert/76b42ef2fbbb2486d09c3b854aeb9f35.png)
+![主从复制原理图](https://s2.51cto.com/images/blog/202107/14/4f6df97f8bb08408e10a42e3e4993a42.png?x-oss-process=image/format,webp/resize,m_fixed,w_1184)
+
+## 1.3 搭建主从复制
+```
+假定master: 192.168.100.200   slave: 192.168.100.201
+
+大前提：Mysql的两个版本必须一致
+---------------------------------------------主库配置-------------------------------------------------
+第一步： 开放master Mysql服务的指定端口 默认3306
+
+        (1) 方式一 通过防火墙开启指定的端口号
+
+         firewall-cmd --zone=public --add-port=3306/tcp--permanent              # 添加单个端口
+
+         firewall-cmd -reload                                                   # 重置防火墙配置（改变防火墙配置必须执行此句）
+
+        (2) 方式二 直接关闭防火墙
+
+         systemctl stop firewalld.service                                      # 关闭防火墙
+ 
+         systemctl disable firewalld.service                                   # 设置防火墙不会开机自启
+
+第二步： 修改主库的配置文件/etc/my.cnf
+
+# Mysql服务ID，保证整个Mysql服务集群的唯一性（取值范围 1---2^31, 默认为1）
+
+server-id=1
+
+# 表示当前DBMS是否为只读  1: 只读    0：读写 ,         主库配置可读写，从库为只读；
+
+read-only=0
+
+# 忽略不打算同步的数据库 (可指定多个)
+
+# binlog-ignore-db=mysql                     
+
+# 指定同步的数据库
+
+# binlog-do-db=db01
+
+*********************如果最后两个参数都不配置的话默认会同步所有***************************************
+
+第三步： systemctl restart mysqld              # 修改配置文件必须重启Mysql服务
+
+         systemctl status mysqld               # 查看master的Mysql服务的状态为Active即可
+
+第四步：
+         登录master的Mysql，创建从库想要远程连接的账户、密码，并且赋予该账户主从复制的权限
+
+         Create User '用户名'@'%' Identified With  mysql_native_password By 'Root@123456';
+
+         Grant Replication Slave On *.* To '用户名'@'%';
+
+         实际操作中只需要改用户名为自己想要的即可
+
+第五步： 主库此时不能进行任何的增删改的动作
+---------------------------------------------从库配置------------------------------------------------- 
+第一步： 修改/etc/my.cnf文件
+
+        # Mysql服务ID，保证整个Mysql服务集群的唯一性（取值范围 1---2^31, 默认为1）
+
+        server-id=1
+
+        # 表示当前DBMS是否为只读针对的是普通用户
+
+        read-only=1   
+
+        super-read-only=1                                 # root用户可以进行读写 可以设置也可以不设置 看需要
+
+第二步： systemctl restart mysqld              # 修改配置文件必须重启Mysql服务
+
+         systemctl status mysqld               # 查看slave的Mysql服务的状态为Active即可
+
+第三步： 登录从库mysql终端，进行主从库的关联
+            
+        在Mysql版本确定之后选择下面的一条语句在从库进行执行：
+
+        Change Replication Source To Source_Host = 'masterIP', Source_User = '用户名', Source_Password = 'Root@123456', Source_Log_File = 'binLog.000001', Source_Log_Pos='数字';                      # 针对高版本
+
+        Change Master To Master_Host = 'masterIP', Master_User = '用户名', Master_Password = 'Root@123456', Master_Log_File = 'binLog.000001', Master_Log_Pos='数字';                                       # 针对8.0.23之前的版本
+
+        Source_Log_File: 表示从那个binLog开始同步
+        
+        Source_Log_Pos： 从binLog的哪一位置开始同步（文件的偏移量）
+
+        在==主库==中执行Show master status;                       # 查看Source_Log_File和Source_Log_Pos应该填写的值
+
+第四步： 开启主从库之间的同步
+        
+       start replica;                                       # 针对8.0.22之后版本
+
+       start slave;                                         # 针对8.0.22之前版本
+
+第五步： 查看从库的状态
+      
+       show replica status\G;                               # \G一列数据 按行显示
+
+       show slave status\G;                                  
+*********************如果Replica_IO_Running和Replica_SQL_Running都为yes证明主从复制OK了***************************************
+```
 # 二、分库分表
 # 三、读写分离
