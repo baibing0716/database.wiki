@@ -198,4 +198,21 @@ read-only=0
 
    
 ```
-# 三、读写分离
+# 三、读写分离基于主从复制
+```
+(1) 读写分离概述
+
+(2) 1 master 1 slave 读写分离
+
+(3) 2 master 2 slave 读写分离
+```
+## 3.1 读写分离的概述
+```
+读写分离 是指对DBMS的Insert、Update、Delete操作在Master上， Select操作在Slave上;  即主库写，从库读
+
+读写分离的实现    Client -------------Mycat(中间层，语句判断)----------Mysql服务Master
+                                                          |----------Mysql服务Slave
+
+具体实现：通过Mycat的schema.xml配置
+```
+## 3.2 1 master 1 slave 读写分离
