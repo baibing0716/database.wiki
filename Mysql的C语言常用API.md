@@ -88,7 +88,7 @@ MYSQL* mysql_real_connect(
 
    (II) 释放Mysql服务的连接句柄
        /*
-           作用：关闭一个之前打开的句柄，句柄内存申请的函数: mysql_init()、mysql_connect()函数
+           作用：关闭一个之前打开的句柄，句柄内存申请的函数: mysql_init()函数
             
            参数：之前mysql_init时传入的参数
 
