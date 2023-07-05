@@ -164,10 +164,46 @@ if (mysql_query(&mysql,query_string))
 ```
 ## 2.2 行数据集结果处理
 ```
+MYSQL_ROW mysql_fetch_row(MYSQL_RES* res);                                               # 获取行 再遍历每一列
 ```
 ## 2.3 列数据集结果处理
 ```
+（1）获取表中的列数      unsigned int mysql_num_fields(MYSQL_RES* res);                   # 表中有多少列
+
+（2）获取每一列的字段长度 unsigned long* mysql_fectch_lengths(MYSQL_RES* res);            # 返回unsigned long数组
+
+（3）获取每一列的字段名称 MYSQL_FIELD* mysql_fetch_fields(MYSQL_RES* res);                # 返回值结构体数组
+
+（4）返回最近查询的列数 unsigned int mysql_field_count(MYSQL* handler);                   # 此函数一般用来判断mysql_store_result函数结果集是否产生了非空结果
 ```
 ## 2.4 事务处理
 ```
+（1） 设置事务是否为自动提交 mysql_autocommit(MYSQL* handler, int mode);                   #  1 自动提交 0 手动提交
+
+（2） 提交事务              mysql_commit(MYSQL* handler);                                
+
+（3） 回滚事务              mysql_roolback(MYSQL* handler); 
+```
+
+## 2.5 通常的编程框架
+```
+MYSQL handler;
+MYSQL_RES* res;
+MYSQL_ROW  row;
+MYSQL_FIELD* fields;
+// (1) 组装SQL语句 如snprintf、stringstream等方式
+
+// (2) mysql_query(&handler, sql);
+
+// (3) res = mysql_store_result(&handler);
+
+unsigned int columns = mysql_num_fields(res);   // 获取有多少列
+fields = mysql_fetch_fields(res);               // 获取到每一列
+while (row = mysql_fetch_row(res)) {            // 获取到所有行
+    unsigned long* lens = nullptr;
+    lens = mysql_fectch_lengths(res);
+    for (const auto& num : columns) {
+        printf("列名【%s】", fields[num].name,  )
+    }
+}
 ```
