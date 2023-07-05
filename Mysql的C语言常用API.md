@@ -137,8 +137,30 @@ int mysql_real_query(MYSQL* handler, const char* sql, unsigned length);
 ----------------------------------SQL语句检查执行返回结果集是否正确------------------------------------------
 
 一般情况下检查获取的结果集是否正确采用如下的函数
-
+/*
+    作用：返回该连接上查询的列数
+    参数：连接handler
+    返回值：成功 查询结果集的列数(MYSQL_RES* res列数)  0 表示未查询到数据
+*/
 unsigned int mysql_field_count(MYSQL* handler);
+
+
+示例：
+if (mysql_query(&mysql,query_string))
+{
+   // mysql_query调用失败
+} else {                                            // mysql_query调用成功的话
+    result = mysql_store_result(&mysql);
+    if (result) {                                   // 有多少行
+        num_fields = mysql_num_fields(result);      // 检索行数，最后需要调用mysql_free_result(result)
+    } else {                                        // mysql_store_result函数什么都没返回的情况下
+        if(mysql_field_count(&mysql) == 0) {        // 查询是Select语句
+            num_rows = mysql_affected_rows(&mysql); // 还是DML语句
+        } else {
+            fprintf(stderr, "Error: %s\n", mysql_error(&mysql)); // 执行失败
+        }
+    }
+}
 ```
 ## 2.2 行数据集结果处理
 ```
