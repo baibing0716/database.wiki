@@ -165,6 +165,8 @@ if (mysql_query(&mysql,query_string))
 ## 2.2 行数据集结果处理
 ```
 MYSQL_ROW mysql_fetch_row(MYSQL_RES* res);                                               # 获取行 再遍历每一列
+
+uint64_t mysql_num_rows(MYSQL_RES *res);                                                 # 表中有多少行
 ```
 ## 2.3 列数据集结果处理
 ```
