@@ -56,3 +56,23 @@
 2, jdTnadnashd, jdTnaashdio, jdTnasadhao, 2022-10-10
 ......
 ```
+## 2. Primary Key优化
+```
+在InnoDB存储引擎中，表中Data依据是Primary Key的顺序组织存放，这种存储方式的表称为索引组织表(IOT Index Organized Table).
+
+InnoDB存储结构逻辑：表空间（Table space）--->段（Segment）----->区（Extent）----->页（Page）----->行（Row）
+
+区大小默认 1M
+
+页是DBMS磁盘管理的最小单元：默认16K （主键顺序插入），可以通过参数
+
+页分裂：
+
+页合并：
+
+主键设计原则： 1）尽量降低主键的长度 
+              2）尽量使主键顺序插入，使用Auto_Increment自增主键
+              3）尽量不要使用UUID作为主键，因为没有规律，比如身份证号等
+              4）业务操作，尽量避免对主键修改
+```
+![InnoDB逻辑存储结构](https://img-blog.csdnimg.cn/2745766058ad4db9a83602e1ffb43c07.png)
