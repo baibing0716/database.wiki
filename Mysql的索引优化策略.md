@@ -33,4 +33,26 @@
 
 (3) 主键插入的时候按顺序插入或者采用自增的方式
 
+
+(4) 大批量插入数据方式 load指令
+
+     （a） 连接Mysql服务器的客户端的时候 mysql --local-infile -u -root                    # 连接的时候指定--local-infile选项
+
+     （b） 查看系统变量是否开启load指令, 未开启则设置
+
+           Select @@local_infile;                                                        # 查询系统变量 0 表示关闭 1 表示启用
+
+           Set Global local_infile = 1; 
+
+           Select @@local_infile;
+  
+      （c） 选择要插入数据的DB，创建或使用与要导入文件格式相同的表结构
+ 
+
+      （d） Load Data Local File '目录/要导入文件' Into Table '表名' Fields Terminated By ',' Lines Terminated By '\n';      # 100W的数据插入不到20s
+
+要导入的文件格式如下：（字段与字段之间用','分割, 记录项与记录项之间用'\n'进行换行）
+1, jdTmadnashd, jdTmaashdio, jdTmasadhao, 2022-10-09
+2, jdTnadnashd, jdTnaashdio, jdTnasadhao, 2022-10-10
+......
 ```
