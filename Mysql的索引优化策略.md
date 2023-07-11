@@ -76,3 +76,6 @@ InnoDB存储结构逻辑：表空间（Table space）--->段（Segment）----->�
               4）业务操作，尽量避免对主键修改
 ```
 ![InnoDB逻辑存储结构](https://img-blog.csdnimg.cn/2745766058ad4db9a83602e1ffb43c07.png)
+## 3. order By优化
+```
+```
