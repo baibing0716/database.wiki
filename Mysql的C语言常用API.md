@@ -27,13 +27,15 @@
 
 ## 1.2 C语言中对常用的数据结构的定义
 ```
-MYSQL handler;                              # MYSQL是一个句柄类型(mysql_init的时候会申请内存)
+MYSQL handler;                              # MYSQL是一个句柄类型(mysql_init的时候会申请内存，该句柄具有唯一性不能复制)
 
 MYSQL_RES* res;                             # MYSQL_RES代表是查询的结果集(mysql_store_result、mysql_use_result的时候会申请内存)
 
 MYSQL_ROW row;                              # MYSQL_ROW代表是将MYSQL_RES的结果集转换成一行行的行记录的数据集（仅仅是结构类型的数组） 
 
 MYSQL_FIELD* fields;                        # MYSQL_FIELD代表是将MYSQL_RES的结果集转换成一列列的列记录的数据集（仅仅是结构类型的数组） 
+
+MYSQL_FIELD_OFFSET                          # 这是 MySQL 字段列表中偏移量 使用 [mysql_field_seek()]偏移量是行内的字段编号，从零开始
 ```
 
 ## 1.3 C语言API针对以上的步骤
